@@ -1,0 +1,55 @@
+
+import random
+
+print("\nROCK PAPER SCISSORS GAME")
+
+print("\nRules:")
+print("1. Rock beats scissors")
+print("2. Scissors beats paper")
+print("3. Paper beats rock")
+print("4. If both choices are same, it is draw")
+
+while True:
+
+    print("\nChoose an option:")
+    print("1. Rock \n2. Paper \n3. Scissors \n4. Quit")
+
+    ch = int(input("Enter your choice:"))
+
+    if ch == 4:
+        print("Thank you for playing!")
+        break
+
+    elif ch < 1 or ch > 4:
+        print("Invalid choice!")
+        continue
+
+    print("User choice =", ch)
+
+    comp_ch = random.randint(1, 3)
+    print("Computer choice =", comp_ch)
+
+    if ch == 1:
+        print("User selected Rock")
+    elif ch == 2:
+        print("User selected Paper")
+    else:
+        print("User selected Scissors")
+
+    if comp_ch == 1:
+        print("Computer selected Rock")
+    elif comp_ch == 2:
+        print("Computer selected Paper")
+    else:
+        print("Computer selected Scissors")
+
+    if ch == comp_ch:
+        print("Match Draw!")
+
+    elif (ch == 1 and comp_ch == 3) or \
+         (ch == 2 and comp_ch == 1) or \
+         (ch == 3 and comp_ch == 2):
+        print("You Win!")
+
+    else:
+        print("Computer Wins!")

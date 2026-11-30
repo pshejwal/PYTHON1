@@ -1,0 +1,13 @@
+try:
+  num=int(input("Enter any number:"))
+
+  result=100/num
+  print("result",result)
+except ZeroDivisionError:
+  print("Please dont enter zero")
+except ValueError:
+  print("please enter numeric value")
+except NameError:
+  print("variable is not declared..")
+finally:
+  print("in finally blaock")

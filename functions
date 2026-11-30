@@ -1,0 +1,58 @@
+
+# Banking Application Using Functions
+
+Balance = 10000
+
+def deposite():
+    global Balance
+    deposit = int(input('Enter amount to deposit: '))
+    Balance = Balance + deposit
+    print('Amount deposited successfully!')
+    print('Available Balance:', Balance)
+
+
+def withdraw():
+    global Balance
+    withdraw_amt = int(input('Enter amount to withdraw: '))
+
+    if withdraw_amt <= Balance:
+        Balance = Balance - withdraw_amt
+        print('Withdrawal successful!')
+        print('Available Balance:', Balance)
+    else:
+        print('Insufficient balance!')
+
+
+def showBalance():
+    print('Your current balance is:', Balance)
+
+
+isRunning = True
+
+while isRunning:
+    print('\n1. Deposit')
+    print('2. Withdraw')
+    print('3. Show Balance')
+    print('4. Exit')
+
+    try:
+        choice = int(input('Enter your choice: '))
+
+        if choice == 1:
+            deposite()
+
+        elif choice == 2:
+            withdraw()
+
+        elif choice == 3:
+            showBalance()
+
+        elif choice == 4:
+            isRunning = False
+            print('Thank you for using ATM!')
+
+        else:
+            print('Invalid choice!')
+
+    except ValueError:
+        print("Please enter numeric value!")

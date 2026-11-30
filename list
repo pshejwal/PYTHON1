@@ -1,0 +1,35 @@
+
+
+student_list=['John','amit','neha','seema']
+
+'''
+print(student_list)
+print(student_list[2])
+
+changing elements using index
+student_list[2]="janvi"
+print(student_list[2])
+
+
+for student in student_list:
+    print(student)
+'''
+
+'''
+emp_list=["priya","Gayatri","Darshana","saie"]
+#print(emp_list)
+
+#print(emp_list[2])
+
+for employee in emp_list:
+    print(employee)
+    '''
+
+#append function
+#student_list.append("priya")
+#print(student_list)
+
+#delete function
+student_list.remove("amit")
+del student_list[1]
+#print(student_list)

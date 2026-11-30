@@ -1,0 +1,7 @@
+student_dic={
+    "roll_no":12,
+    "name" : "ram",
+    "std":9,
+    "marks":90
+}
+print(student_dic)
