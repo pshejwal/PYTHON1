@@ -17,8 +17,8 @@ class circle(shape):#child class
         return 2*math.pi*r
 r=4
 c1=circle(r)
-c_area=round(c1.calc_peri(),2)
-c_peri=c1.calc_area()
+c_peri=round(c1.calc_peri(),2)
+c_area=c1.calc_area()
 print("Area of circle=",c_area)
 print("perimeter of circle=",c_peri)
 
