@@ -50,29 +50,33 @@ def main():
         print("3.Delete student")
         print("4.Exit")
 
-        choice = int(input("Enter your choice="))
+        try:
+            choice = int(input("Enter your choice="))
 
-        if choice == 1:
-            name = input("Enter student name:")
-            roll = int(input("Enter roll no:"))
-            marks = float(input("Enter marks:"))
+            if choice == 1:
+                name = input("Enter student name:")
+                roll = int(input("Enter roll no:"))
+                marks = float(input("Enter marks:"))
 
-            system.add_Student(name, roll, marks)
+                system.add_Student(name, roll, marks)
 
-        elif choice == 2:
-            roll = int(input("Enter roll no to find:"))
-            system.find_student(roll)
+            elif choice == 2:
+                roll = int(input("Enter roll no to find:"))
+                system.find_student(roll)
 
-        elif choice == 3:
-            roll = int(input("Enter roll no to delete:"))
-            system.delete_student(roll)
+            elif choice == 3:
+                roll = int(input("Enter roll no to delete:"))
+                system.delete_student(roll)
 
-        elif choice == 4:
-            print("EXITING PROGRAM...")
-            break
+            elif choice == 4:
+                print("EXITING PROGRAM...")
+                break
 
-        else:
-            print("Invalid choice! Try again")
+            else:
+                print("Invalid choice! Try again")
+
+        except ValueError:
+            print("Please enter numeric value..!")
 
 
 if __name__ == "__main__":
