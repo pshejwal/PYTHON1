@@ -1,0 +1,109 @@
+
+class product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def display(self):
+        print("Product Name:", self.name)
+        print("Price:", self.price)
+        print("Quantity:", self.quantity)
+
+
+class product_management_system:
+    def __init__(self):
+        self.product_dict = {
+            "dal": {"price": 100, "quantity": 20},
+            "rice": {"price": 200, "quantity": 30},
+            "wheat": {"price": 150, "quantity": 15}
+        }
+
+        self.bill = []
+
+    def display_products(self):
+        print("\nAvailable Products:")
+
+        for name, details in self.product_dict.items():
+            print("\nProduct:", name)
+            print("Price:", details["price"])
+            print("Available Quantity:", details["quantity"])
+
+    def purchase_product(self):
+        while True:
+            try:
+                name = input("\nEnter product name (or exit): ").lower()
+
+                if name == "exit":
+                    break
+
+                if name not in self.product_dict:
+                    print("Product not found!")
+                    continue
+
+                quantity = int(input("Enter quantity: "))
+
+                if quantity <= 0:
+                    print("Quantity must be positive!")
+                    continue
+
+                price = self.product_dict[name]["price"]
+                stock = self.product_dict[name]["quantity"]
+
+                if quantity > stock:
+                    print("Insufficient stock!")
+                    print("Available stock:", stock)
+                    continue
+
+                # Reduce available stock
+                self.product_dict[name]["quantity"] -= quantity
+
+                # Create product object
+                p = product(name, price, quantity)
+                self.bill.append(p)
+
+                total_cost = price * quantity
+
+                print("Product added successfully!")
+                print("Total cost: Rs.", total_cost)
+                print("Remaining stock:",
+                      self.product_dict[name]["quantity"])
+
+            except ValueError:
+                print("Invalid input! Enter a valid quantity.")
+
+    def generate_bill(self):
+        if not self.bill:
+            print("\nNo products purchased.")
+            return
+
+        total = 0
+
+        print("\n========== FINAL BILL ==========")
+
+        for p in self.bill:
+            p.display()
+
+            amount = p.price * p.quantity
+            total += amount
+
+            print("Amount: Rs.", amount)
+            print("-------------------------------")
+
+        print("Grand Total: Rs.", total)
+        print("================================")
+
+
+def main():
+    obj = product_management_system()
+
+    obj.display_products()
+    obj.purchase_product()
+    obj.generate_bill()
+
+    print("\nUpdated Product Stock:")
+    obj.display_products()
+
+
+if __name__ == "__main__":
+    main()
