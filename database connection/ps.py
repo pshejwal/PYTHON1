@@ -31,7 +31,6 @@ try:
         print("TABLE CREATED SUCCESSFULLY")
         '''
 
-        
         '''
         query=("DROP TABLE temp_tb")
         cursor.execute(query)
@@ -44,7 +43,6 @@ try:
         cursor.execute(query)
         connection.commit()
         
-
 except Error as e:
     print(f"Error occurred: {e}")
 
