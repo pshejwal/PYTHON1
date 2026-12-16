@@ -1,0 +1,82 @@
+
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-3">Book List</h2>
+
+<!-- Total Books Dashboard -->
+<div class="card bg-primary text-white mb-4 shadow">
+    <div class="card-body">
+        <h5>Total Books</h5>
+        <h2>{{ total_books }}</h2>
+    </div>
+</div>
+
+<!-- Search Form -->
+<form method="GET" class="mb-4">
+    <div class="input-group">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search by book name or author..."
+            value="{{ search_query|default:'' }}"
+        >
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+<!-- Add Book Button -->
+<a href="{% url 'book_add' %}" class="btn btn-success mb-3">
+    Add New Book
+</a>
+
+<!-- Book Table -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Publisher</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.bookname }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>{{ book.year }}</td>
+            <td>
+                <a href="{% url 'book_edit' book.id %}"
+                   class="btn btn-primary btn-sm">Edit</a>
+
+                <a href="{% url 'book_delete' book.id %}"
+                   class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">
+                No books available.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

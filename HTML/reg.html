@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2 id="msg">Student Registration</h2>
+        <input type="text" id="name"
+        placeholder="Enter name">
+
+        <button onclick="registerStudent()">
+            Register
+        </button>
+<script>
+    let course="JavaScript";
+    function registerStudent(){
+        let studentName=document.getElementById("name").value;
+
+        if(studentName==""){
+            alert("please enter name");
+            return;
+        }
+        document.getElementById("msg").innerHTML=
+        studentName+" register for "+course;
+    }
+</script>
+    </body>
+</html>
