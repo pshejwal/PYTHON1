@@ -11,12 +11,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', cast=bool, default=False)
 
-ALLOWED_HOSTS = config(
-    'ALLOWED_HOSTS',
-    default='localhost,127.0.0.1,python1-gymmembership-gx54.vercel.app'
-).split(',')
-
-
+ALLOWED_HOSTS = [
+    ".vercel.app",
+    "python1-gymmembership-gx54-n12ec4hsf-priya-06c1.vercel.app",
+    "localhost",
+    "127.0.0.1",
+]
 # Application definition
 
 INSTALLED_APPS = [
