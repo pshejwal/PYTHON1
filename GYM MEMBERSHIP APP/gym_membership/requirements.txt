@@ -1,7 +1,8 @@
 
 Django
-mysqlclient
+PyMySQL
 gunicorn
 whitenoise
 djangorestframework
 python-decouple
+
